@@ -250,9 +250,9 @@ npm run preview
 
 ```bash
 # Documentação local
-open README.md              # macOS
-xdg-open README.md         # Linux
-start README.md            # Windows
+open docs/README.md         # macOS
+xdg-open docs/README.md     # Linux
+start docs/README.md        # Windows
 
 # Ver estrutura de pastas
 tree -L 3 -I node_modules

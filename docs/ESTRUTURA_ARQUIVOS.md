@@ -1,15 +1,18 @@
 📦 react-simples - Estrutura de Arquivos
 
-🔧 RAIZ DO PROJETO (9 arquivos)
+🔧 RAIZ DO PROJETO
 ├── 📄 00_LEIA_PRIMEIRO.txt ← 🌟 COMECE POR AQUI
-├── 📄 INDEX.md ← Índice de documentação
-├── 📄 README.md ← Guia completo
-├── 📄 QUICK_START.md ← 3 passos para rodar
-├── 📄 PROJETO_ESTRUTURA.md ← Mapa visual
-├── 📄 INTEGRATION_GUIDE.md ← Integrar com API
-├── 📄 COMANDOS_UTEIS.md ← Referência de comandos
-├── 📄 ENTREGA_COMPLETA.md ← Checklist final
-└── 📄 RESUMO_FINAL.txt ← Este sumário
+├── 📄 PROJETO_COMPLETO.txt ← Resumo amplo do projeto
+├── 📄 RESUMO_FINAL.txt ← Este sumário
+├── 📁 docs/ ← Documentação em Markdown
+│   ├── INDEX.md ← Índice de documentação
+│   ├── README.md ← Guia completo
+│   ├── QUICK_START.md ← 3 passos para rodar
+│   ├── PROJETO_ESTRUTURA.md ← Mapa visual
+│   ├── INTEGRATION_GUIDE.md ← Integrar com API
+│   ├── COMANDOS_UTEIS.md ← Referência de comandos
+│   ├── ESTRUTURA_ARQUIVOS.md ← Este arquivo
+│   └── ENTREGA_COMPLETA.md ← Checklist final
 
 ⚙️ CONFIGURAÇÃO (9 arquivos)
 ├── 📦 package.json ← npm (React, TypeScript, Vite)
@@ -87,9 +90,9 @@ TOTAL: 37 arquivos (sem node_modules)
 1. Leia estes arquivos NA ORDEM:
 
    a) 00_LEIA_PRIMEIRO.txt (2 min) - Resumo tudo
-   b) QUICK_START.md (3 min) - Rodar rápido
-   c) README.md (10 min) - Entender projeto
-   d) PROJETO_ESTRUTURA.md (15 min) - Arquitetura
+   b) docs/QUICK_START.md (3 min) - Rodar rápido
+   c) docs/README.md (10 min) - Entender projeto
+   d) docs/PROJETO_ESTRUTURA.md (15 min) - Arquitetura
 
 2. Execute:
 
