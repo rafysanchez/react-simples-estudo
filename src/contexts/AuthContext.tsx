@@ -46,9 +46,11 @@ export function AuthProvider({ children }: AuthProviderProps) {
     const session = storage.getSession();
 
     if (session && !authService.isTokenExpired(session.token, session.expiresAt)) {
-      setUser(session.user);
-      setToken(session.token);
-      setExpiresAt(session.expiresAt);
+      const normalizedSession = authService.normalizeSession(session);
+      setUser(normalizedSession.user);
+      setToken(normalizedSession.token);
+      setExpiresAt(normalizedSession.expiresAt);
+      storage.setSession(normalizedSession);
     } else if (session) {
       storage.clear();
       setError("Sua sessão expirou. Faça login novamente.");

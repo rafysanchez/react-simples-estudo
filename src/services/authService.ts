@@ -1,19 +1,26 @@
 import { config } from "../utils/constants";
 import { apiService } from "./apiService";
-import { ApiResponse, AuthResponse, LoginPayload, Post, Role } from "../types";
+import {
+  ApiResponse,
+  AuthResponse,
+  AuthSession,
+  LoginPayload,
+  Post,
+  Role,
+} from "../types";
 
 const roleProfiles: Record<Role, { department: string; title: string }> = {
   admin: {
     department: "Operations",
-    title: "Platform Administrator",
+    title: "Platform Operations Lead",
   },
   manager: {
     department: "Revenue",
-    title: "Business Manager",
+    title: "Revenue Team Manager",
   },
   user: {
     department: "Customer Success",
-    title: "Specialist",
+    title: "Customer Operations Specialist",
   },
 };
 
@@ -35,6 +42,39 @@ function determineRole(email: string): Role {
   }
 
   return "user";
+}
+
+function formatNameFromEmail(email: string): string {
+  return email
+    .split("@")[0]
+    .split(/[._-]+/)
+    .filter(Boolean)
+    .map((segment) => segment.charAt(0).toUpperCase() + segment.slice(1).toLowerCase())
+    .join(" ");
+}
+
+function mapEmailToExternalUserId(email: string): string {
+  const normalized = email.trim().toLowerCase();
+  const total = [...normalized].reduce(
+    (accumulator, character) => accumulator + character.charCodeAt(0),
+    0,
+  );
+
+  return String((total % 10) + 1);
+}
+
+function buildUserProfile(email: string, role: Role) {
+  const profile = roleProfiles[role];
+
+  return {
+    id: mapEmailToExternalUserId(email),
+    name: formatNameFromEmail(email),
+    email,
+    avatar: `https://i.pravatar.cc/150?u=${email}`,
+    role,
+    department: profile.department,
+    title: profile.title,
+  };
 }
 
 function createFakeJwt(email: string, role: Role, expiresAt: number): string {
@@ -65,19 +105,10 @@ export const authService = {
         }
 
         const role = determineRole(payload.email);
-        const profile = roleProfiles[role];
         const expiresAt = Date.now() + config.SESSION_DURATION_MS;
 
         resolve({
-          user: {
-            id: "session-user",
-            name: payload.email.split("@")[0],
-            email: payload.email,
-            avatar: `https://i.pravatar.cc/150?u=${payload.email}`,
-            role,
-            department: profile.department,
-            title: profile.title,
-          },
+          user: buildUserProfile(payload.email, role),
           token: createFakeJwt(payload.email, role, expiresAt),
           expiresAt,
         });
@@ -107,5 +138,14 @@ export const authService = {
   async fetchUserPosts(userId: string): Promise<Post[]> {
     const response = await apiService.get<Post[]>(`/posts?userId=${userId}`, true);
     return unwrapResponse(response, "Erro ao carregar posts do usuário.");
+  },
+
+  normalizeSession(session: AuthSession): AuthSession {
+    const role = session.user?.role || determineRole(session.user.email);
+
+    return {
+      ...session,
+      user: buildUserProfile(session.user.email, role),
+    };
   },
 };
