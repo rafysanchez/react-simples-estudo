@@ -11,7 +11,7 @@ on:
 env:
   IMAGE_NAME: react-simples-estudo
   DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME || vars.DOCKER_USERNAME || secrets.DOCKERHUB_USERNAME || secrets.DOCKER_USERNAME }}
-  DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN || secrets.DOCKER_TOKEN }}
+  DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN || secrets.DOCKER_TOKEN || secrets.DOCKER_PASSWORD }}
 
 jobs:
   docker:
@@ -33,7 +33,7 @@ jobs:
             exit 1
           }
           test -n "${DOCKERHUB_TOKEN}" || {
-            echo "Docker token is empty. Configure DOCKERHUB_TOKEN or DOCKER_TOKEN as a repository secret."
+            echo "Docker token/password is empty. Configure DOCKERHUB_TOKEN, DOCKER_TOKEN or DOCKER_PASSWORD as a repository secret."
             exit 1
           }
 
