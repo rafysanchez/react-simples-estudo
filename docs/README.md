@@ -16,7 +16,7 @@ Um aplicativo React moderno com autenticação, seguindo boas práticas de organ
 
 ## 📁 Estrutura do Projeto
 
-```
+```.
 src/
 ├── components/          # Componentes reutilizáveis
 │   ├── Alert.tsx       # Alert, Loading, EmptyState
