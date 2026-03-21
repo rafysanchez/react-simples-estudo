@@ -1,52 +1,111 @@
-import { apiService } from './apiService'
-import { ApiResponse, AuthResponse, LoginPayload, Post } from '../types'
+import { config } from "../utils/constants";
+import { apiService } from "./apiService";
+import { ApiResponse, AuthResponse, LoginPayload, Post, Role } from "../types";
+
+const roleProfiles: Record<Role, { department: string; title: string }> = {
+  admin: {
+    department: "Operations",
+    title: "Platform Administrator",
+  },
+  manager: {
+    department: "Revenue",
+    title: "Business Manager",
+  },
+  user: {
+    department: "Customer Success",
+    title: "Specialist",
+  },
+};
 
 function unwrapResponse<T>(response: ApiResponse<T>, fallbackMessage: string): T {
-    if (response.success && response.data !== undefined) {
-        return response.data
-    }
+  if (response.success && response.data !== undefined) {
+    return response.data;
+  }
 
-    throw new Error(response.error || response.message || fallbackMessage)
+  throw new Error(response.error || response.message || fallbackMessage);
+}
+
+function determineRole(email: string): Role {
+  if (email.toLowerCase().includes("admin")) {
+    return "admin";
+  }
+
+  if (email.toLowerCase().includes("manager")) {
+    return "manager";
+  }
+
+  return "user";
+}
+
+function createFakeJwt(email: string, role: Role, expiresAt: number): string {
+  const header = btoa(JSON.stringify({ alg: "HS256", typ: "JWT" }));
+  const payload = btoa(
+    JSON.stringify({
+      sub: email,
+      role,
+      exp: Math.floor(expiresAt / 1000),
+    }),
+  );
+
+  return `${header}.${payload}.fake-signature`;
 }
 
 export const authService = {
-    async login(payload: LoginPayload): Promise<AuthResponse> {
-        // Simulação de login com API
-        // Em produção, isso chamaria um endpoint real
-        // Exemplo: POST /auth/login
-        return new Promise((resolve, reject) => {
-            setTimeout(() => {
-                // Simular erro se email for inválido
-                if (!payload.email.includes('@')) {
-                    reject(new Error('Email inválido'))
-                    return
-                }
+  async login(payload: LoginPayload): Promise<AuthResponse> {
+    return new Promise((resolve, reject) => {
+      window.setTimeout(() => {
+        if (!payload.email.includes("@")) {
+          reject(new Error("Email inválido"));
+          return;
+        }
 
-                // Simular resposta com sucesso
-                resolve({
-                    user: {
-                        id: '1',
-                        name: payload.email.split('@')[0],
-                        email: payload.email,
-                        avatar: `https://i.pravatar.cc/150?u=${payload.email}`,
-                    },
-                    token: `token_${Date.now()}_${Math.random().toString(36).substring(7)}`,
-                })
-            }, 1000)
-        })
-    },
+        if (payload.password.trim().length < 3) {
+          reject(new Error("A senha precisa ter pelo menos 3 caracteres."));
+          return;
+        }
 
-    async fetchUserProfile(userId: string): Promise<unknown> {
-        // Exemplo de chamada autenticada
-        // GET /users/:id
-        const response = await apiService.get(`/users/${userId}`, true)
-        return unwrapResponse(response, 'Erro ao carregar perfil do usuário.')
-    },
+        const role = determineRole(payload.email);
+        const profile = roleProfiles[role];
+        const expiresAt = Date.now() + config.SESSION_DURATION_MS;
 
-    async fetchUserPosts(userId: string): Promise<Post[]> {
-        // Exemplo de chamada autenticada
-        // GET /posts?userId=:id
-        const response = await apiService.get<Post[]>(`/posts?userId=${userId}`, true)
-        return unwrapResponse(response, 'Erro ao carregar posts do usuário.')
-    },
-}
+        resolve({
+          user: {
+            id: "session-user",
+            name: payload.email.split("@")[0],
+            email: payload.email,
+            avatar: `https://i.pravatar.cc/150?u=${payload.email}`,
+            role,
+            department: profile.department,
+            title: profile.title,
+          },
+          token: createFakeJwt(payload.email, role, expiresAt),
+          expiresAt,
+        });
+      }, 900);
+    });
+  },
+
+  isTokenExpired(token: string, expiresAt?: number | null): boolean {
+    if (expiresAt) {
+      return Date.now() >= expiresAt;
+    }
+
+    try {
+      const [, payload] = token.split(".");
+      const parsed = JSON.parse(atob(payload)) as { exp: number };
+      return Date.now() >= parsed.exp * 1000;
+    } catch {
+      return true;
+    }
+  },
+
+  async fetchUserProfile(userId: string): Promise<unknown> {
+    const response = await apiService.get(`/users/${userId}`, true);
+    return unwrapResponse(response, "Erro ao carregar perfil do usuário.");
+  },
+
+  async fetchUserPosts(userId: string): Promise<Post[]> {
+    const response = await apiService.get<Post[]>(`/posts?userId=${userId}`, true);
+    return unwrapResponse(response, "Erro ao carregar posts do usuário.");
+  },
+};

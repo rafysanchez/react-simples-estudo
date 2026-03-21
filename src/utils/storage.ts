@@ -1,30 +1,44 @@
-import { STORAGE_KEYS } from './constants'
-import { User } from '../types'
+import { STORAGE_KEYS } from "../utils/constants";
+import { AuthSession, User } from "../types";
+
+function parseSession(rawSession: string | null): AuthSession | null {
+  if (!rawSession) {
+    return null;
+  }
+
+  try {
+    return JSON.parse(rawSession) as AuthSession;
+  } catch {
+    return null;
+  }
+}
 
 export const storage = {
-    setUser: (user: User): void => {
-        localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(user))
-    },
+  setSession: (session: AuthSession): void => {
+    localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(session));
+  },
 
-    getUser: (): User | null => {
-        const user = localStorage.getItem(STORAGE_KEYS.USER)
-        return user ? JSON.parse(user) : null
-    },
+  getSession: (): AuthSession | null => {
+    return parseSession(localStorage.getItem(STORAGE_KEYS.SESSION));
+  },
 
-    setToken: (token: string): void => {
-        localStorage.setItem(STORAGE_KEYS.TOKEN, token)
-    },
+  getUser: (): User | null => {
+    return storage.getSession()?.user ?? null;
+  },
 
-    getToken: (): string | null => {
-        return localStorage.getItem(STORAGE_KEYS.TOKEN)
-    },
+  getToken: (): string | null => {
+    return storage.getSession()?.token ?? null;
+  },
 
-    clear: (): void => {
-        localStorage.removeItem(STORAGE_KEYS.USER)
-        localStorage.removeItem(STORAGE_KEYS.TOKEN)
-    },
+  getExpiresAt: (): number | null => {
+    return storage.getSession()?.expiresAt ?? null;
+  },
 
-    hasSession: (): boolean => {
-        return !!localStorage.getItem(STORAGE_KEYS.TOKEN)
-    },
-}
+  clear: (): void => {
+    localStorage.removeItem(STORAGE_KEYS.SESSION);
+  },
+
+  hasSession: (): boolean => {
+    return !!storage.getSession();
+  },
+};

@@ -1,0 +1,49 @@
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.label {
+  color: #334155;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.control {
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 14px;
+  border: 1px solid rgba(148, 163, 184, 0.38);
+  border-radius: 16px;
+  background: #fff;
+  color: #0f172a;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.control:focus {
+  outline: none;
+  border-color: #0f5fd7;
+  box-shadow: 0 0 0 4px rgba(15, 95, 215, 0.1);
+}
+
+.textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.select {
+  appearance: none;
+}
+
+.error {
+  color: #b91c1c;
+  font-size: 0.84rem;
+}
+
+.hint {
+  color: #64748b;
+  font-size: 0.84rem;
+}
