@@ -1,0 +1,36 @@
+[
+  {
+    "id": "o1001",
+    "customerId": "c1",
+    "items": [
+      { "productId": "p1", "qty": 1, "price": 249.9 }
+    ],
+    "status": "created",
+    "payment": { "method": "card", "status": "pending", "paymentId": "pay_card_001" },
+    "total": 249.9,
+    "createdAt": "2025-10-20T12:30:00Z"
+  },
+  {
+    "id": "o1002",
+    "customerId": "c2",
+    "items": [
+      { "productId": "p2", "qty": 2, "price": 59.9 },
+      { "productId": "p5", "qty": 1, "price": 39.9 }
+    ],
+    "status": "paid",
+    "payment": { "method": "pix", "status": "approved", "paymentId": "pay_pix_002" },
+    "total": 159.7,
+    "createdAt": "2025-10-21T15:45:00Z"
+  },
+  {
+    "id": "o1003",
+    "customerId": "c3",
+    "items": [
+      { "productId": "p4", "qty": 1, "price": 229.9 }
+    ],
+    "status": "shipped",
+    "payment": { "method": "card", "status": "approved", "paymentId": "pay_card_003" },
+    "total": 229.9,
+    "createdAt": "2025-10-22T08:10:00Z"
+  }
+]

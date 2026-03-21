@@ -1,0 +1,62 @@
+[
+  {
+    "id": "p1",
+    "name": "Kit Nutri Semanal Low Carb",
+    "slug": "kit-nutri-low-carb",
+    "price": 249.9,
+    "category": "Kits Semanais",
+    "tags": ["low-carb", "sem-açúcar"],
+    "diet": "low-carb",
+    "stock": 42,
+    "image": "https://placehold.co/600x400?text=Kit+Low+Carb",
+    "description": "Plano semanal com refeições balanceadas low carb, com snacks inclusos."
+  },
+  {
+    "id": "p2",
+    "name": "Snack Proteico 12un",
+    "slug": "snack-proteico-12",
+    "price": 59.9,
+    "category": "Snacks",
+    "tags": ["proteico"],
+    "diet": "high-protein",
+    "stock": 100,
+    "image": "https://placehold.co/600x400?text=Snack+Proteico",
+    "description": "Caixa com 12 unidades de snacks ricos em proteína, sem adição de açúcares."
+  },
+  {
+    "id": "p3",
+    "name": "Combo Suplementos Essenciais",
+    "slug": "combo-suplementos-essenciais",
+    "price": 189.5,
+    "category": "Suplementos",
+    "tags": ["vitaminas", "multivitamínico"],
+    "diet": "suplemento",
+    "stock": 28,
+    "image": "https://placehold.co/600x400?text=Combo+Suplementos",
+    "description": "Combo com multivitamínico, ômega 3 e probiótico para o mês."
+  },
+  {
+    "id": "p4",
+    "name": "Kit Vegano Energia",
+    "slug": "kit-vegano-energia",
+    "price": 229.9,
+    "category": "Kits Semanais",
+    "tags": ["vegano", "sem-gluten"],
+    "diet": "vegano",
+    "stock": 35,
+    "image": "https://placehold.co/600x400?text=Kit+Vegano",
+    "description": "Plano vegano completo para uma semana, com foco em energia e desempenho."
+  },
+  {
+    "id": "p5",
+    "name": "Snack Crocante Keto",
+    "slug": "snack-crocante-keto",
+    "price": 39.9,
+    "category": "Snacks",
+    "tags": ["keto", "sem-açúcar"],
+    "diet": "keto",
+    "stock": 80,
+    "image": "https://placehold.co/600x400?text=Snack+Keto",
+    "description": "Snack crocante keto com mix de castanhas e sementes."
+  }
+]

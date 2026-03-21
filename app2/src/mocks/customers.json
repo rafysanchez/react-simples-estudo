@@ -1,0 +1,5 @@
+[
+  { "id": "c1", "name": "Bia Sanchez", "email": "bia@example.com", "orders": 3, "ltv": 789.7, "lastOrderId": "o1001" },
+  { "id": "c2", "name": "Rafael Portal", "email": "rafael@example.com", "orders": 1, "ltv": 249.9, "lastOrderId": "o1002" },
+  { "id": "c3", "name": "Joana Lima", "email": "joana@example.com", "orders": 5, "ltv": 1149.5, "lastOrderId": "o1003" }
+]
