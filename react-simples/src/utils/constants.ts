@@ -1,13 +1,13 @@
-const API_BASE_URL = 'https://jsonplaceholder.typicode.com'
-const AUTH_STORAGE_KEY = 'auth_session'
+const API_BASE_URL = "https://jsonplaceholder.typicode.com";
 
 export const config = {
-    API_BASE_URL,
-    AUTH_STORAGE_KEY,
-    REQUEST_TIMEOUT: 10000,
-}
+  API_BASE_URL,
+  REQUEST_TIMEOUT: 1000,
+  SESSION_DURATION_MS: 1000 * 60 * 15,
+  APP_VERSION: "2.0.0-enterprise",
+  COMPANY_NAME: "Northstar Systems",
+};
 
 export const STORAGE_KEYS = {
-    USER: 'auth_user',
-    TOKEN: 'auth_token',
-}
+  SESSION: "auth_session",
+};

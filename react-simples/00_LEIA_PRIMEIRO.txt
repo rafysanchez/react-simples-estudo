@@ -39,35 +39,35 @@
 
 📚 DOCUMENTAÇÃO CRIADA:
 
-📄 README.md
+📄 docs/README.md
    → Guia completo do projeto
    → O que cada arquivo faz
    → Como integrar com API real
 
-📄 QUICK_START.md
+📄 docs/QUICK_START.md
    → Início rápido em 3 passos
    → Checklist de testes
    → Troubleshooting básico
 
-📄 PROJETO_ESTRUTURA.md
+📄 docs/PROJETO_ESTRUTURA.md
    → Mapa visual das pastas
    → Fluxo de dados
    → Padrões de design
    → Como estender o projeto
 
-📄 INTEGRATION_GUIDE.md
+📄 docs/INTEGRATION_GUIDE.md
    → Código comentado para API real
    → Como adicionar refresh token
    → Tratamento de 401
    → Exemplo de estrutura de resposta
 
-📄 COMANDOS_UTEIS.md
+📄 docs/COMANDOS_UTEIS.md
    → Todos os comandos npm
    → Atalhos úteis
    → Snippets comuns
    → Troubleshooting
 
-📄 ENTREGA_COMPLETA.md
+📄 docs/ENTREGA_COMPLETA.md
    → Esta checklist de tudo que foi criado
 
 ═══════════════════════════════════════════════════════════════════════════════
@@ -213,13 +213,13 @@ EXTRAS:
 🔄 PRÓXIMOS PASSOS:
 
 Para Desenvolvimento:
-1. Estude a estrutura (leia PROJETO_ESTRUTURA.md)
+1. Estude a estrutura (leia docs/PROJETO_ESTRUTURA.md)
 2. Adicione novas páginas em src/pages/
 3. Crie componentes reutilizáveis em src/components/
 4. Use useAuth() e useAsync() nos componentes
 
 Para API Real:
-1. Leia INTEGRATION_GUIDE.md
+1. Leia docs/INTEGRATION_GUIDE.md
 2. Atualize authService.ts com seu backend
 3. Configure URLs em utils/constants.ts
 4. Implemente refresh token (código incluído no guia)
@@ -299,10 +299,10 @@ Abra http://localhost:5173 no navegador e comece a explorar! 🎉
 Desenvolvido com ❤️ seguindo padrões profissionais de React
 
 Para dúvidas, consulte:
-- README.md (visão geral)
-- QUICK_START.md (rápido início)
-- PROJETO_ESTRUTURA.md (arquitetura)
-- INTEGRATION_GUIDE.md (API real)
-- COMANDOS_UTEIS.md (comandos)
+- docs/README.md (visão geral)
+- docs/QUICK_START.md (rápido início)
+- docs/PROJETO_ESTRUTURA.md (arquitetura)
+- docs/INTEGRATION_GUIDE.md (API real)
+- docs/COMANDOS_UTEIS.md (comandos)
 
 ═══════════════════════════════════════════════════════════════════════════════

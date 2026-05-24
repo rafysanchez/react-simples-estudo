@@ -24,16 +24,17 @@
 🎯 ESTRUTURA DE ARQUIVOS CRIADA:
 
    react-simples/
-   ├── 📄 Documentação (9 arquivos)
+   ├── 📄 Documentação
    │   ├── 00_LEIA_PRIMEIRO.txt ........... Comece aqui! 👈
-   │   ├── QUICK_START.md ................ Rodas em 3 passos
-   │   ├── README.md ..................... Guia completo
-   │   ├── PROJETO_ESTRUTURA.md .......... Arquitetura detalhada
-   │   ├── INTEGRATION_GUIDE.md .......... Integrar com API real
-   │   ├── ESTRUTURA_ARQUIVOS.md ........ Mapa completo
-   │   ├── COMANDOS_UTEIS.md ............ Referência
-   │   ├── INDEX.md ..................... Índice geral
-   │   └── ENTREGA_COMPLETA.md .......... Checklist
+   │   └── docs/
+   │       ├── QUICK_START.md ............ Rodar em 3 passos
+   │       ├── README.md ................. Guia completo
+   │       ├── PROJETO_ESTRUTURA.md ...... Arquitetura detalhada
+   │       ├── INTEGRATION_GUIDE.md ...... Integrar com API real
+   │       ├── ESTRUTURA_ARQUIVOS.md ..... Mapa completo
+   │       ├── COMANDOS_UTEIS.md ......... Referência
+   │       ├── INDEX.md .................. Índice geral
+   │       └── ENTREGA_COMPLETA.md ....... Checklist
    │
    ├── ⚙️  Configuração (9 arquivos)
    │   ├── package.json ................. Dependências (React + React Router)
@@ -118,9 +119,9 @@
 
    📌 LEIA PRIMEIRO (em ordem):
       1. 00_LEIA_PRIMEIRO.txt (2 min) - Overview
-      2. QUICK_START.md (5 min) - Rodar agora
-      3. README.md (15 min) - Tudo sobre o projeto
-      4. PROJETO_ESTRUTURA.md (20 min) - Arquitetura
+      2. docs/QUICK_START.md (5 min) - Rodar agora
+      3. docs/README.md (15 min) - Tudo sobre o projeto
+      4. docs/PROJETO_ESTRUTURA.md (20 min) - Arquitetura
       5. Explorar src/ - Estudar o código
 
 
@@ -213,30 +214,30 @@
    00_LEIA_PRIMEIRO.txt
    ├─ Resumo executivo rápido
    
-   QUICK_START.md
+   docs/QUICK_START.md
    ├─ 3 passos para rodar
    
-   README.md
+   docs/README.md
    ├─ Documentação principal completa
    
-   PROJETO_ESTRUTURA.md
+   docs/PROJETO_ESTRUTURA.md
    ├─ Arquitetura visual e explicada
    
-   INTEGRATION_GUIDE.md
+   docs/INTEGRATION_GUIDE.md
    ├─ Como integrar com API real
    ├─ Exemplo de código com endpoints
    └─ Guia para adicionar refresh token
    
-   ESTRUTURA_ARQUIVOS.md
+   docs/ESTRUTURA_ARQUIVOS.md
    ├─ Mapa completo de arquivos
    
-   COMANDOS_UTEIS.md
+   docs/COMANDOS_UTEIS.md
    ├─ Referência de comandos
    
-   INDEX.md
+   docs/INDEX.md
    ├─ Índice geral
    
-   ENTREGA_COMPLETA.md
+   docs/ENTREGA_COMPLETA.md
    ├─ Checklist de entrega
 
 

@@ -45,12 +45,12 @@
       • Design responsivo
 
   5️⃣  Documentação Completa
-      • README.md - Guia completo
-      • QUICK_START.md - Início rápido
-      • PROJETO_ESTRUTURA.md - Arquitetura
-      • INTEGRATION_GUIDE.md - API real
-      • COMANDOS_UTEIS.md - Referência
-      • ENTREGA_COMPLETA.md - Checklist
+      • docs/README.md - Guia completo
+      • docs/QUICK_START.md - Início rápido
+      • docs/PROJETO_ESTRUTURA.md - Arquitetura
+      • docs/INTEGRATION_GUIDE.md - API real
+      • docs/COMANDOS_UTEIS.md - Referência
+      • docs/ENTREGA_COMPLETA.md - Checklist
 
 ═══════════════════════════════════════════════════════════════════════════════
 
@@ -67,12 +67,14 @@ react-simples/
 │  ├─ setup.sh
 │  └─ index.html
 │
-├─ 📚 Documentação (6 arquivos)
+├─ 📚 docs/ (8 arquivos)
 │  ├─ README.md
 │  ├─ QUICK_START.md
 │  ├─ PROJETO_ESTRUTURA.md
 │  ├─ INTEGRATION_GUIDE.md
 │  ├─ COMANDOS_UTEIS.md
+│  ├─ ESTRUTURA_ARQUIVOS.md
+│  ├─ INDEX.md
 │  └─ ENTREGA_COMPLETA.md
 │
 └─ src/ (22 arquivos)
@@ -157,9 +159,9 @@ react-simples/
 📖 LEITURA RECOMENDADA:
 
   1º. 00_LEIA_PRIMEIRO.txt (este arquivo resume tudo)
-  2º. QUICK_START.md (3 passos para rodar)
-  3º. README.md (entender o projeto)
-  4º. PROJETO_ESTRUTURA.md (explorar arquitetura)
+  2º. docs/QUICK_START.md (3 passos para rodar)
+  3º. docs/README.md (entender o projeto)
+  4º. docs/PROJETO_ESTRUTURA.md (explorar arquitetura)
   5º. Depois explorar o código em src/
 
 ═══════════════════════════════════════════════════════════════════════════════
@@ -209,12 +211,12 @@ react-simples/
      Testar login e dashboard
 
   📌 Curto prazo:
-     Ler README.md
+     Ler docs/README.md
      Explorar código em src/
      Adicionar nova página de exemplo
 
   📌 Médio prazo:
-     Integrar com seu backend (ver INTEGRATION_GUIDE.md)
+     Integrar com seu backend (ver docs/INTEGRATION_GUIDE.md)
      Adicionar refresh token
      Criar seus componentes
 
@@ -255,10 +257,10 @@ react-simples/
 Desenvolvido com ❤️ seguindo padrões profissionais de React
 
 Para ajuda:
-  • QUICK_START.md - Rodar rápido
-  • README.md - Documentação completa
-  • PROJETO_ESTRUTURA.md - Entender arquitetura
-  • INTEGRATION_GUIDE.md - Conectar com API
-  • COMANDOS_UTEIS.md - Referência de comandos
+  • docs/QUICK_START.md - Rodar rápido
+  • docs/README.md - Documentação completa
+  • docs/PROJETO_ESTRUTURA.md - Entender arquitetura
+  • docs/INTEGRATION_GUIDE.md - Conectar com API
+  • docs/COMANDOS_UTEIS.md - Referência de comandos
 
 ═══════════════════════════════════════════════════════════════════════════════

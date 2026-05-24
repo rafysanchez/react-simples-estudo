@@ -13,9 +13,11 @@ react-simples/
 │   ├── setup.sh                  ← Script de setup
 │   └── .gitignore                ← Arquivos ignorados
 │
-├── 📚 Documentação
+├── 📚 Documentação (docs/)
 │   ├── README.md                 ← Guia principal do projeto
+│   ├── QUICK_START.md            ← Início rápido
 │   ├── INTEGRATION_GUIDE.md      ← Como integrar com API real
+│   ├── INDEX.md                  ← Índice de documentação
 │   └── PROJETO_ESTRUTURA.md      ← Este arquivo
 │
 └── src/                           ← Código-fonte da aplicação
@@ -206,7 +208,7 @@ const { data, loading, error, execute } = useAsync(
 ### Integrar com API Real
 
 ```tsx
-// Ver INTEGRATION_GUIDE.md para:
+// Ver docs/INTEGRATION_GUIDE.md para:
 // - Atualizar authService.ts
 // - Adicionar refresh token
 // - Configurar interceptor de 401

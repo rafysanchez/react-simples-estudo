@@ -1,6 +1,9 @@
 import { FormEvent, useState } from "react";
+import { Button } from "./common/Button";
+import { Input } from "./common/Input";
 import styles from "./LoginForm.module.css";
-import { Alert, Loading } from "./Alert";
+import { Alert } from "./Alert";
+import { LoadingSpinner } from "./common/LoadingSpinner";
 
 interface LoginFormProps {
   onSubmit: (email: string, password: string) => Promise<void>;
@@ -38,7 +41,7 @@ export function LoginForm({
   };
 
   if (isLoading) {
-    return <Loading message="Fazendo login..." />;
+    return <LoadingSpinner message="Fazendo login..." />;
   }
 
   return (
@@ -54,35 +57,35 @@ export function LoginForm({
       )}
 
       <div className={styles.group}>
-        <label htmlFor="email">Email</label>
-        <input
+        <Input
           id="email"
+          label="Email"
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="seu@email.com"
+          placeholder="admin@northstar.com"
           disabled={isLoading}
         />
       </div>
 
       <div className={styles.group}>
-        <label htmlFor="password">Senha</label>
-        <input
+        <Input
           id="password"
+          label="Senha"
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          placeholder="sua senha"
+          placeholder="••••••••"
           disabled={isLoading}
         />
       </div>
 
-      <button type="submit" className={styles.submitBtn} disabled={isLoading}>
+      <Button type="submit" className={styles.submitBtn} disabled={isLoading} fullWidth>
         Entrar
-      </button>
+      </Button>
 
       <p className={styles.hint}>
-        Dica: Use qualquer email para entrar (ex: user@example.com)
+        Dica: use `admin@...`, `manager@...` ou qualquer outro email para simular os perfis.
       </p>
     </form>
   );
