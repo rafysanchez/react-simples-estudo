@@ -11,7 +11,7 @@ export default function Login({ onSuccess }) {
     // Mocked login: just show a message
     setMessage(`Bem-vindo, ${email || 'usuário'}! (login simulado)`) // no-op auth
     if (onSuccess) {
-      setTimeout(() => onSuccess(), 500)
+      setTimeout(() => onSuccess({ email, remember }), 500)
     }
   }
 
@@ -53,7 +53,7 @@ export default function Login({ onSuccess }) {
               />
               Lembrar de mim
             </label>
-            <a className="link" href="#">Esqueci a senha</a>
+            <button className="link-button" type="button">Esqueci a senha</button>
           </div>
 
           <button className="login-button" type="submit">Entrar</button>
@@ -62,11 +62,10 @@ export default function Login({ onSuccess }) {
         {message && <p className="login-message">{message}</p>}
 
         <p className="signup">
-          Não tem conta? <a className="link" href="#">Cadastre-se</a>
+          Não tem conta? <button className="link-button" type="button">Cadastre-se</button>
         </p>
       </div>
     </div>
   )
 }
-
 
