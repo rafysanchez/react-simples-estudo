@@ -1,0 +1,235 @@
+#root {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #0b1220 0%, #111827 60%, #0b1220 100%);
+  color: #e5e7eb;
+  padding: 1rem;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 420px;
+}
+
+.login-card {
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.login-title {
+  margin: 0 0 8px 0;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.login-subtitle {
+  margin: 0 0 22px 0;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.login-form {
+  display: grid;
+  gap: 12px;
+}
+
+.login-label {
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.login-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: #0b1220;
+  color: #e5e7eb;
+  outline: none;
+}
+.login-input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+.login-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+
+.remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+.link {
+  color: #93c5fd;
+  text-decoration: none;
+}
+.link:hover {
+  text-decoration: underline;
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #93c5fd;
+  font: inherit;
+  cursor: pointer;
+}
+.link-button:hover {
+  text-decoration: underline;
+}
+
+.login-button {
+  margin-top: 8px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+.login-button:hover {
+  filter: brightness(1.06);
+}
+
+.login-message {
+  margin: 16px 0 0 0;
+  color: #a7f3d0;
+  font-size: 14px;
+}
+
+.signup {
+  margin: 22px 0 0 0;
+  color: #94a3b8;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Dashboard layout */
+.dashboard {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 64px 1fr 56px;
+  background: #0b1220;
+}
+
+.dash-header {
+  position: sticky;
+  top: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(8px);
+  z-index: 10;
+}
+.dash-header-content {
+  min-height: 64px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.dash-brand {
+  display: grid;
+  gap: 4px;
+}
+.dash-title {
+  margin: 0;
+  font-size: 20px;
+}
+.dash-user {
+  color: #94a3b8;
+  font-size: 13px;
+}
+.dash-nav {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  appearance: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: #0b1220;
+  color: #e5e7eb;
+  cursor: pointer;
+}
+.tab-btn:hover {
+  border-color: #6366f1;
+}
+.tab-btn.active {
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  border-color: transparent;
+}
+.logout-btn {
+  background: transparent;
+}
+
+.dash-body {
+  overflow: auto;
+}
+.dash-body-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+.dash-hero {
+  display: block;
+  width: 220px;
+  height: auto;
+  margin: 48px auto;
+  filter: drop-shadow(0 0 32px rgba(99, 102, 241, 0.35));
+}
+
+.dash-footer {
+  position: sticky;
+  bottom: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(8px);
+}
+.dash-footer-content {
+  height: 56px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+@media (max-width: 720px) {
+  .dash-header-content {
+    padding: 12px 16px;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dash-nav {
+    width: 100%;
+    gap: 10px;
+  }
+}
